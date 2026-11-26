@@ -66,7 +66,3 @@ def main():
         "wealth": [50, 20, 80, 40, 10, 70, 30, 60],
     })
     plot_graph1(test_data)
-
-
-if __name__ == "__main__":
-    main()
