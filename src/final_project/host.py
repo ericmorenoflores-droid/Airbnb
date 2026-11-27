@@ -22,12 +22,18 @@ class Host:
         for pid in sorted(opportunities):
             place = self.city.places[pid]
             ask_price = place.price[max(place.price)]  # último precio
+
             if self.profits >= ask_price:
+                # Original rule (v0) : the buyer's profits
+                bid_price = self.profits
+                # Modified rule (v1): the asking price + 10%
+                if getattr(self.city, "bid_rule", "v0") == "v1":
+                    bid_price = ask_price * 1.10
                 bids.append({
                     "place_id": pid,
                     "seller_id": place.host_id,
                     "buyer_id": self.host_id,
                     "spread": self.profits - ask_price,
-                    "bid_price": self.profits,
+                    "bid_price": bid_price
                 })
         return bids
