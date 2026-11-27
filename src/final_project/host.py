@@ -12,5 +12,22 @@ class Host:
             self.profits += place.rate * place.occupancy
 
     def make_bids(self):
-        # Pendiente
-        return []
+        # Vecinos de todas mis propiedades, sin repetir
+        opportunities = set()
+        for pid in self.assets:
+            opportunities.update(self.city.places[pid].neighbours)
+        opportunities -= self.assets  # quitar las que ya son mías
+
+        bids = []
+        for pid in sorted(opportunities):
+            place = self.city.places[pid]
+            ask_price = place.price[max(place.price)]  # último precio
+            if self.profits >= ask_price:
+                bids.append({
+                    "place_id": pid,
+                    "seller_id": place.host_id,
+                    "buyer_id": self.host_id,
+                    "spread": self.profits - ask_price,
+                    "bid_price": self.profits,
+                })
+        return bids
