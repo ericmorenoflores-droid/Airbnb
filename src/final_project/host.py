@@ -29,6 +29,8 @@ class Host:
                 # Modified rule (v1): the asking price + 10%
                 if getattr(self.city, "bid_rule", "v0") == "v1":
                     bid_price = ask_price * 1.10
+                    if bid_price > self.profits:  # if can't afford the +10%
+                        continue
                 bids.append({
                     "place_id": pid,
                     "seller_id": place.host_id,
