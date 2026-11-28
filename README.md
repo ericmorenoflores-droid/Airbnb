@@ -30,11 +30,18 @@ For Part 2, open "notebooks/part2.ipynb" and, after putting the datasets in "dat
 It will generate "reports/graph3.png"
 
 ## Notes
-The simulation uses a fixed random seed (SEED = 42 in main.py), so results are reproducible. 
+The simulation uses a fixed random seed (SEED = 42 in main.py), so results are reproducible. The results below correspond to that specific seed.
+
 The rules are : 
 - v0 (original rule): in Host.make_bids the buyer bids all its profits (bid_price = self.profits).
-- v1 (modified rule): the buyer bids the asking price + 10% (bid_price = ask_price * 1.10).  
+- v1 (modified rule): the buyer bids the asking price + 10% (bid_price = round(ask_price * 1.10, 2)).  
+
+In both versions bids are ranked by spread (profits - ask_price).
 
 The original rule makes prices explode (mean property price x22 to x51 in 15 years, see graph2_v0.png), because every sale price equals all the cash the buyer has saved. 
-With the modified rule, prices grow much more slowly (x2.1 to x4.7, see graph2_v1.png). A buyers only bids if its profit covers the asking price + 10%, so it keeps the rest of its cash after buying. Ownership becomes more concentrated (28 hosts still own at least one place at the end instead of 47).
+
+The modified rule changes the amount paid and its affordability but keeps bid priority unchanged. Prices grow much more slowly (x2.1 to x4.7, see graph2_v1.png). A buyer only bids if its profits cover the asking price + 10%, so it keeps the rest of its cash after buying. Ownership becomes more concentrated: with the modified rule 28 hosts still own at least one place at the end, instead of 47 with the original rule.
+
 main.py runs both versions: graph1.png and graph2_v0.png use the original rule, graph2_v1.png the modified one (City(..., bid_rule="v1")).
+
+Part 2 compares host concentration in Barcelona and Madrid (for entire homes and private rooms). Hosts are grouped by the number of listings they manage in the city, and we repeat the analysis with only the listings reviewed in the last 12 months as a robustness check.
