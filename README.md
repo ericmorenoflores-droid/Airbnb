@@ -1,7 +1,7 @@
 # Airbnb
 
 ## Group
- - Eric Moreno Flores (GitHub username : ericmorenosflores-droid)
+ - Eric Moreno Flores (GitHub username : ericmorenoflores-droid)
  - Pol Garcia (GitHub username : polgalo1)
  - Maties Domenech (GitHub username : maties14247)
  - Thomas Monnier (GitHub username : t-monnier)
